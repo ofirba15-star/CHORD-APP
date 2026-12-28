@@ -13,6 +13,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: unzip -o chords.zip
+              - run: echo 'version = "1.0.0"' >> chords/modules/now-playing/android/build.gradle
       - run: npm install && npx expo prebuild -p android
         working-directory: chords
       - run: ./gradlew assembleRelease
